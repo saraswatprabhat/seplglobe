@@ -1,7 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
-import { ArrowUpRight, Plus } from "lucide-react";
+import {
+  ArrowUpRight,
+  Plus,
+  Download,
+  Award,
+  ShieldCheck,
+  BadgeCheck,
+  Factory,
+  FlaskConical,
+  Wrench,
+  Cpu,
+  Package,
+  Cog,
+  X,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import isoEcosystem from "@/assets/isometric-ecosystem.jpg";
 import factoryCinematic from "@/assets/factory-cinematic.jpg";
 import productVaporizer from "@/assets/product-vaporizer.jpg";
@@ -10,6 +26,11 @@ import productManifold from "@/assets/product-manifold.jpg";
 import productRegulator from "@/assets/product-regulator.jpg";
 import capabilityMachinery from "@/assets/capability-machinery.jpg";
 import capabilityLab from "@/assets/capability-lab.jpg";
+import gallery1 from "@/assets/gallery-1.jpg";
+import gallery2 from "@/assets/gallery-2.jpg";
+import gallery3 from "@/assets/gallery-3.jpg";
+import capFab from "@/assets/cap-fabrication.jpg";
+import capTest from "@/assets/cap-testing.jpg";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -19,15 +40,19 @@ function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <Nav />
+      <CatalogBar />
       <Hero />
       <Ecosystem />
       <About />
-      <Cinematic />
+      <Carousel />
+      <Certifications />
       <Segments />
       <Products />
       <Capabilities />
       <Clients />
       <Industries />
+      <ProjectGallery />
+      <QualityPolicy />
       <Footer />
     </div>
   );
