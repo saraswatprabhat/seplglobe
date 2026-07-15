@@ -14,8 +14,6 @@ import {
   Package,
   Cog,
   X,
-  ChevronLeft,
-  ChevronRight,
 } from "lucide-react";
 import isoEcosystem from "@/assets/isometric-ecosystem.jpg";
 import factoryCinematic from "@/assets/factory-cinematic.jpg";
