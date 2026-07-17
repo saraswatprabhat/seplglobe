@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import {
   ArrowUpRight,
@@ -14,7 +14,11 @@ import {
   Package,
   Cog,
   X,
+  ChevronLeft,
+  ChevronRight,
+  MapPin,
 } from "lucide-react";
+import { ComposableMap, Geographies, Geography, Marker } from "react-simple-maps";
 import isoEcosystem from "@/assets/isometric-ecosystem.jpg";
 import factoryCinematic from "@/assets/factory-cinematic.jpg";
 import productVaporizer from "@/assets/product-vaporizer.jpg";
@@ -35,23 +39,27 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
-      <CatalogBar />
-      <Nav />
-      <Hero />
-      <Ecosystem />
-      <About />
-      <Carousel />
-      <Certifications />
-      <Segments />
-      <Products />
-      <Capabilities />
-      <Clients />
-      <Industries />
-      <ProjectGallery />
-      <QualityPolicy />
-      <Footer />
-    </div>
+    <LeadFormProvider>
+      <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+        <CatalogBar />
+        <Nav />
+        <Hero />
+        <Ecosystem />
+        <About />
+        <Carousel />
+        <Certifications />
+        <Segments />
+        <Products />
+        <Capabilities />
+        <Clients />
+        <Industries />
+        <InteractiveMap />
+        <ProjectGallery />
+        <QualityPolicy />
+        <Footer />
+        <LeadFormModal />
+      </div>
+    </LeadFormProvider>
   );
 }
 
