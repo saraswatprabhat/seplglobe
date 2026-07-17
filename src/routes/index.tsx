@@ -951,14 +951,7 @@ function Products() {
                 transition={{ duration: 0.5, ease: [0.19, 1, 0.22, 1] }}
                 className="group relative grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-6 rounded-[24px] border hairline bg-white p-5 transition-all hover:-translate-y-1 hover:shadow-[0_20px_60px_-20px_rgba(0,0,0,0.18)]"
               >
-                <div className="overflow-hidden rounded-[16px] bg-paper-soft aspect-[4/5]">
-                  <img
-                    src={p.img}
-                    alt={p.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-105"
-                  />
-                </div>
+                <ProductImageCarousel imgs={p.imgs} title={p.title} />
                 <div className="flex flex-col">
                   <div className="text-eyebrow text-brand mb-2">{p.cat}</div>
                   <div className="text-display text-[24px] leading-tight mb-2">
@@ -986,13 +979,7 @@ function Products() {
                     >
                       Product page <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
-                    <a
-                      href="#"
-                      className="inline-flex items-center gap-1.5 text-[12px] font-medium text-ink-soft hover:text-brand"
-                    >
-                      <Download className="h-3.5 w-3.5" />
-                      Datasheet
-                    </a>
+                    <DatasheetButton title={p.title} />
                   </div>
                 </div>
               </motion.article>
