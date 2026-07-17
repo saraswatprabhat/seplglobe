@@ -67,6 +67,7 @@ function Index() {
    TOP CATALOG BAR
 ============================================================ */
 function CatalogBar() {
+  const { open } = useLeadForm();
   return (
     <div className="fixed top-0 inset-x-0 z-[60] bg-brand text-paper">
       <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-6 md:px-12 py-2 text-[12px] tracking-wide">
@@ -74,13 +75,13 @@ function CatalogBar() {
           Download the SEPL 2026 Product Catalogue — 84 pages of engineering data
         </span>
         <span className="sm:hidden font-medium">SEPL 2026 Catalogue</span>
-        <a
-          href="#"
+        <button
+          onClick={() => open({ label: "SEPL 2026 Product Catalogue", file: "sepl-catalogue-2026.pdf" })}
           className="group inline-flex items-center gap-2 rounded-full bg-paper/15 hover:bg-paper/25 px-3 py-1 font-medium backdrop-blur transition"
         >
           <Download className="h-3.5 w-3.5" />
           Download PDF
-        </a>
+        </button>
       </div>
     </div>
   );
