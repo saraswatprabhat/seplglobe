@@ -453,7 +453,7 @@ function KeyFeatures({ model }: { model: Model }) {
         <div className="text-eyebrow mb-4">Key features · {model.name}</div>
         <h2 className="text-display max-w-4xl text-[8vw] md:text-[4vw]">
           What you get with{" "}
-          <span className="text-brand">{model.name.replace("GasMax ", "")}</span>.
+          <span className="text-brand">Gasmax™</span>.
         </h2>
 
         <AnimatePresence mode="wait">
