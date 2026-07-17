@@ -172,16 +172,16 @@ const MODELS: Model[] = [
 ];
 
 const COMPARE_ROWS: { label: string; values: [string | boolean, string | boolean, string | boolean] }[] = [
-  { label: "Capacity range", values: ["50 – 500 kg/hr", "300 – 2,500 kg/hr", "1,000 – 6,000 kg/hr"] },
-  { label: "Design pressure", values: ["16 bar", "24 bar", "32 bar"] },
+  { label: "Capacity range", values: ["50 – 5000 KG/HR", "50 – 5000 KG/HR", "50 – 5000 KG/HR"] },
+  { label: "Design pressure", values: ["17.2 bar", "17.2 bar", "17.2 bar"] },
   { label: "PESO approval", values: [true, true, true] },
-  { label: "CE marking", values: [false, true, true] },
-  { label: "ATEX Zone-1", values: [false, false, true] },
-  { label: "PLC + HMI", values: [false, true, true] },
+  { label: "Inbuilt liquid seperator with Level switch", values: [false, true, true] },
+  { label: "Low water level heater safety", values: [false, false, true] },
+  { label: "PLC + HMI integration (Optional)", values: [false, true, true] },
   { label: "SIL-2 safety loop", values: [false, true, true] },
   { label: "Cloud telemetry", values: [false, false, true] },
   { label: "Hybrid heat source", values: [false, false, true] },
-  { label: "Warranty (shell)", values: ["24 months", "60 months", "10 years"] },
+  { label: "Warranty", values: ["1 Year", "1 Year", "1 Year"] },
 ];
 
 const TECH_SPECS: [string, string][] = [
@@ -191,10 +191,10 @@ const TECH_SPECS: [string, string][] = [
   ["Radiography", "100% on longitudinal seams"],
   ["Hydrotest", "1.5× design pressure"],
   ["Bath medium", "Softened water + inhibitor"],
-  ["Temperature control", "±1 °C (Pro / Ultra)"],
+  ["Temperature control", "±5 °C "],
   ["Ambient rating", "-20 °C to +55 °C"],
-  ["Ingress protection", "IP 65 (electricals)"],
-  ["Paint system", "Sa 2.5 blast + epoxy PU"],
+  ["Ingress protection", "PESO Certified flameproof (electricals)"],
+  ["Paint system", "Sa 2.5 blast + epoxy ceramic PU"],
   ["Connections", "ANSI B16.5 flanged"],
   ["Documentation", "GA drawing, WPS/PQR, MTC, IBR (opt.)"],
 ];
