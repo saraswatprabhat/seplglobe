@@ -326,14 +326,11 @@ function BuyHero({
           <div className="min-w-0">
             <div className="text-eyebrow mb-3">Buy GasMax Vaporizer</div>
             <h1 className="text-display text-[10vw] leading-[0.95] md:text-[64px]">
-              Engineered heat.<br />
-              <span className="text-brand">On demand.</span>
+              Gasmax<br />
+              <span className="text-brand">Water Bath type Vaporizers</span>
             </h1>
             <p className="mt-6 max-w-xl text-[15px] leading-[1.7] text-ink-soft">
-              From{" "}
-              <span className="font-medium text-ink">{model.priceFrom}</span>{" "}
-              — {model.emi}. PESO-approved, delivered nationwide with
-              SEPL turnkey commissioning.
+              PESO-approved, ISO Certified, built as per ASME BPVC and delivered worldwide.{" "}
             </p>
           </div>
           <div className="flex flex-wrap gap-2 md:justify-end">
