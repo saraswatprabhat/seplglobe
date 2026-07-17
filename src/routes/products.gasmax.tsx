@@ -229,12 +229,12 @@ const COVERAGE: { id: Coverage; name: string; price: string; body: string; perks
     name: "Standard Warranty",
     price: "Included",
     body: "Factory warranty covering pressure shell and control components for the model's default period.",
-    perks: ["Shell warranty", "Manufacturing defect cover", "Email + phone support"],
+    perks: ["1 Year standard warranty", "Manufacturing defect cover", "Email + phone support"],
   },
   {
     id: "care",
     name: "SEPL Care",
-    price: "+ ₹ 48,000 / year",
+    price: "+ ₹ 10,000 / YEAR",
     body: "Extends coverage to 5 years and adds two scheduled preventive-maintenance visits per year.",
     perks: [
       "5-year extended warranty",
@@ -246,7 +246,7 @@ const COVERAGE: { id: Coverage; name: string; price: string; body: string; perks
   {
     id: "care-plus",
     name: "SEPL Care+",
-    price: "+ ₹ 96,000 / year",
+    price: "+ ₹ 25,000 / YEAR",
     body: "The complete uptime package — 8-year cover, unlimited callouts and remote monitoring included.",
     perks: [
       "8-year extended warranty",
