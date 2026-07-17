@@ -825,7 +825,7 @@ type Product = {
   title: string;
   cat: string;
   tagline: string;
-  img: string;
+  imgs: string[];
   specs: [string, string][];
 };
 
@@ -834,7 +834,7 @@ const PRODUCTS: Product[] = [
     title: "GasMax Water-Bath Vaporizer",
     cat: "Vaporizers",
     tagline: "Continuous-duty vaporization engineered for the harshest industrial loads.",
-    img: productVaporizer,
+    imgs: [productVaporizer, capFab, capabilityMachinery, gallery2],
     specs: [
       ["Capacity", "50 – 6,000 kg/hr"],
       ["Fuel", "Steam / Electric / Direct"],
@@ -846,7 +846,7 @@ const PRODUCTS: Product[] = [
     title: "Mounded LPG Storage Bullet",
     cat: "Storage",
     tagline: "Buried, blast-safe LPG storage from 30 MT to 500 MT.",
-    img: productStorage,
+    imgs: [productStorage, gallery1, gallery3, factoryCinematic],
     specs: [
       ["Capacity", "30 – 500 MT"],
       ["Material", "SA 516 Gr. 70"],
@@ -858,7 +858,7 @@ const PRODUCTS: Product[] = [
     title: "Automatic Cylinder Manifold",
     cat: "Cylinder Manifolds",
     tagline: "Uninterrupted LPG supply with auto-changeover and leak isolation.",
-    img: productManifold,
+    imgs: [productManifold, capabilityLab, capTest, gallery2],
     specs: [
       ["Banks", "2×2 to 12×12"],
       ["Pressure", "0.5 – 16 bar"],
@@ -870,7 +870,7 @@ const PRODUCTS: Product[] = [
     title: "Precision Pressure Regulator",
     cat: "Pressure Regulators",
     tagline: "First-stage and line regulators with locked droop performance.",
-    img: productRegulator,
+    imgs: [productRegulator, capabilityMachinery, capFab, gallery1],
     specs: [
       ["Range", "0.5 – 25 bar"],
       ["Flow", "Up to 400 kg/hr"],
@@ -882,7 +882,7 @@ const PRODUCTS: Product[] = [
     title: "Electric LPG Vaporizer",
     cat: "Vaporizers",
     tagline: "Compact indirect-heat vaporizer for mid-load industrial kitchens.",
-    img: productVaporizer,
+    imgs: [productVaporizer, capTest, capabilityLab, gallery3],
     specs: [
       ["Capacity", "20 – 500 kg/hr"],
       ["Power", "3-phase, 415 V"],
@@ -894,7 +894,7 @@ const PRODUCTS: Product[] = [
     title: "Excess Flow Safety Valve",
     cat: "Safety Devices",
     tagline: "Automatic shut-off on line rupture — mandated for all bulk LPG service.",
-    img: productRegulator,
+    imgs: [productRegulator, capabilityMachinery, capFab, gallery2],
     specs: [
       ["Standard", "IS 8737"],
       ["Sizes", "1/2\" – 4\""],
