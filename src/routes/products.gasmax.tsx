@@ -60,49 +60,49 @@ type Model = {
 const MODELS: Model[] = [
   {
     id: "standard",
-    name: "GasMax Standard",
-    tagline: "Reliable water-bath vaporization for mid-load industrial plants.",
-    priceFrom: "₹ 4,85,000",
+    name: "Gasmax Standard",
+    tagline: "Reliable water-bath vaporization for industrial plants.",
+    priceFrom: "From ₹ 75,000",
     emi: "From ₹ 8,900/mo. on approved finance",
     image: productVaporizer,
     accent: "bg-brand-soft",
     hero: {
-      capacity: "50 – 500 kg/hr",
+      capacity: "50 – 5000 KG/HR",
       fuel: "Steam / Electric",
-      pressure: "0.5 – 16 bar",
-      approval: "PESO · IS 6044",
+      pressure: "0.5 – 17.2 bar",
+      approval: "PESO · IS 6044 · ASME BPVC SEC VIII",
     },
     keyFeatures: [
       {
         icon: Flame,
-        title: "Continuous-duty core",
-        body: "SA 516 Gr. 70 pressure shell with radiographed welds — built for 24×7 industrial cycles.",
+        title: "Ceramic grade internal coating",
+        body: "Our vaporizers are 2X more durable than everything else in the market - Thanks to imported marine grade internal tank lining.",
       },
       {
         icon: ShieldCheck,
-        title: "Twin-safety architecture",
-        body: "Redundant PRV, excess-flow shut-off and thermal cut-out — every safety gate is mechanical, no firmware needed.",
+        title: "Raw material selection - as per ASME BPVC",
+        body: "Best grade raw material selection - from Shell and tube, Ceramic coated heaters and electrical equipment. Durability ? Guaranteed !",
       },
       {
         icon: Gauge,
-        title: "Field-serviceable",
-        body: "Every seat, gasket and sensor is replaceable on-site with SEPL common-spares kit.",
+        title: "PESO Approved",
+        body: "Full explosion-proof envelope certified for the most hazardous applications. Safety, Guaranteed.",
       },
     ],
   },
   {
     id: "pro",
-    name: "GasMax Pro",
-    tagline: "PLC-driven vaporizer for regulated industries and heavy loads.",
-    priceFrom: "₹ 7,90,000",
+    name: "Gasmax Pro",
+    tagline: "All features on Standard + Liquid level sensor · Inbuilt vapor separator · Pressure switch",
+    priceFrom: "From ₹ 95000",
     emi: "From ₹ 14,200/mo. on approved finance",
     image: capabilityMachinery,
     accent: "bg-brand/20",
     hero: {
-      capacity: "300 – 2,500 kg/hr",
+      capacity: "50 – 5000 KG/HR",
       fuel: "Steam / Electric / Direct",
-      pressure: "0.5 – 24 bar",
-      approval: "PESO · CE · IS 6044",
+      pressure: "0.5 – 17.2 bar",
+      approval: "PESO · IS 6044 · ASME BPVC SEC VIII",
     },
     keyFeatures: [
       {
@@ -129,59 +129,59 @@ const MODELS: Model[] = [
   },
   {
     id: "ultra",
-    name: "GasMax Ultra",
-    tagline: "Turnkey mega-plant vaporization with remote intelligence.",
-    priceFrom: "₹ 14,50,000",
+    name: "Gasmax Ultra",
+    tagline: "All features on Pro + Water level sensor ",
+    priceFrom: "From ₹ 1,08,000",
     emi: "From ₹ 26,000/mo. on approved finance",
     image: capFab,
     accent: "bg-ink text-paper",
     hero: {
-      capacity: "1,000 – 6,000 kg/hr",
+      capacity: "50 – 5000 KG/HR",
       fuel: "Steam / Electric / Direct / Hybrid",
-      pressure: "0.5 – 32 bar",
-      approval: "PESO · CE · ATEX · IS 6044",
+      pressure: "0.5 – 17.2 bar",
+      approval: "PESO · IS 6044 · ASME BPVC SEC VIII",
     },
     keyFeatures: [
       {
         icon: Cpu,
-        title: "Remote intelligence",
-        body: "Cloud-connected telemetry, over-the-air firmware updates and 24×7 SEPL monitoring.",
+        title: "Ceramic grade internal coating",
+        body: "Our vaporizers are 2X more durable than everything else in the market - Thanks to imported marine grade internal tank lining.",
       },
       {
         icon: Flame,
-        title: "Hybrid heat source",
-        body: "Switches between steam, electric and direct-fire on load demand — the only vaporizer in class to do so.",
+        title: "Raw material selection - as per ASME BPVC",
+        body: "Best grade raw material selection - from Shell and tube, Ceramic coated heaters and electrical equipment. Durability ? Guaranteed !",
       },
       {
         icon: ShieldCheck,
-        title: "ATEX Zone-1 rated",
-        body: "Full explosion-proof envelope certified for the most hazardous export markets.",
+        title: "PESO Approved",
+        body: "Full explosion-proof envelope certified for the most hazardous applications. Safety, Guaranteed.",
       },
       {
         icon: Gauge,
-        title: "Redundant sensors",
-        body: "Dual RTDs, dual pressure loops and voting logic — zero single-point safety failures.",
+        title: "Best in class safety interlocks",
+        body: "Heater protection, pressure loops and liquid overflow — zero single-point safety failures.",
       },
       {
         icon: Wrench,
-        title: "10-year shell warranty",
-        body: "Longest pressure-vessel warranty in the Indian LPG industry.",
+        title: "10-year shell warranty*",
+        body: "Longest pressure-vessel warranty in the LPG industry.",
       },
     ],
   },
 ];
 
 const COMPARE_ROWS: { label: string; values: [string | boolean, string | boolean, string | boolean] }[] = [
-  { label: "Capacity range", values: ["50 – 500 kg/hr", "300 – 2,500 kg/hr", "1,000 – 6,000 kg/hr"] },
-  { label: "Design pressure", values: ["16 bar", "24 bar", "32 bar"] },
+  { label: "Capacity range", values: ["50 – 5000 KG/HR", "50 – 5000 KG/HR", "50 – 5000 KG/HR"] },
+  { label: "Design pressure", values: ["17.2 bar", "17.2 bar", "17.2 bar"] },
   { label: "PESO approval", values: [true, true, true] },
-  { label: "CE marking", values: [false, true, true] },
-  { label: "ATEX Zone-1", values: [false, false, true] },
-  { label: "PLC + HMI", values: [false, true, true] },
+  { label: "Inbuilt liquid seperator with Level switch", values: [false, true, true] },
+  { label: "Low water level heater safety", values: [false, false, true] },
+  { label: "PLC + HMI integration (Optional)", values: [false, true, true] },
   { label: "SIL-2 safety loop", values: [false, true, true] },
   { label: "Cloud telemetry", values: [false, false, true] },
   { label: "Hybrid heat source", values: [false, false, true] },
-  { label: "Warranty (shell)", values: ["24 months", "60 months", "10 years"] },
+  { label: "Warranty", values: ["1 Year", "1 Year", "1 Year"] },
 ];
 
 const TECH_SPECS: [string, string][] = [
@@ -191,10 +191,10 @@ const TECH_SPECS: [string, string][] = [
   ["Radiography", "100% on longitudinal seams"],
   ["Hydrotest", "1.5× design pressure"],
   ["Bath medium", "Softened water + inhibitor"],
-  ["Temperature control", "±1 °C (Pro / Ultra)"],
+  ["Temperature control", "±5 °C "],
   ["Ambient rating", "-20 °C to +55 °C"],
-  ["Ingress protection", "IP 65 (electricals)"],
-  ["Paint system", "Sa 2.5 blast + epoxy PU"],
+  ["Ingress protection", "PESO Certified flameproof (electricals)"],
+  ["Paint system", "Sa 2.5 blast + epoxy ceramic PU"],
   ["Connections", "ANSI B16.5 flanged"],
   ["Documentation", "GA drawing, WPS/PQR, MTC, IBR (opt.)"],
 ];
@@ -229,12 +229,12 @@ const COVERAGE: { id: Coverage; name: string; price: string; body: string; perks
     name: "Standard Warranty",
     price: "Included",
     body: "Factory warranty covering pressure shell and control components for the model's default period.",
-    perks: ["Shell warranty", "Manufacturing defect cover", "Email + phone support"],
+    perks: ["1 Year standard warranty", "Manufacturing defect cover", "Email + phone support"],
   },
   {
     id: "care",
     name: "SEPL Care",
-    price: "+ ₹ 48,000 / year",
+    price: "+ ₹ 10,000 / YEAR",
     body: "Extends coverage to 5 years and adds two scheduled preventive-maintenance visits per year.",
     perks: [
       "5-year extended warranty",
@@ -246,7 +246,7 @@ const COVERAGE: { id: Coverage; name: string; price: string; body: string; perks
   {
     id: "care-plus",
     name: "SEPL Care+",
-    price: "+ ₹ 96,000 / year",
+    price: "+ ₹ 25,000 / YEAR",
     body: "The complete uptime package — 8-year cover, unlimited callouts and remote monitoring included.",
     perks: [
       "8-year extended warranty",
@@ -326,14 +326,11 @@ function BuyHero({
           <div className="min-w-0">
             <div className="text-eyebrow mb-3">Buy GasMax Vaporizer</div>
             <h1 className="text-display text-[10vw] leading-[0.95] md:text-[64px]">
-              Engineered heat.<br />
-              <span className="text-brand">On demand.</span>
+              Gasmax<br />
+              <span className="text-brand">Water Bath type Vaporizers</span>
             </h1>
             <p className="mt-6 max-w-xl text-[15px] leading-[1.7] text-ink-soft">
-              From{" "}
-              <span className="font-medium text-ink">{model.priceFrom}</span>{" "}
-              — {model.emi}. PESO-approved, delivered nationwide with
-              SEPL turnkey commissioning.
+              PESO-approved, ISO Certified, built as per ASME BPVC and delivered worldwide.{" "}
             </p>
           </div>
           <div className="flex flex-wrap gap-2 md:justify-end">
@@ -456,7 +453,7 @@ function KeyFeatures({ model }: { model: Model }) {
         <div className="text-eyebrow mb-4">Key features · {model.name}</div>
         <h2 className="text-display max-w-4xl text-[8vw] md:text-[4vw]">
           What you get with{" "}
-          <span className="text-brand">{model.name.replace("GasMax ", "")}</span>.
+          <span className="text-brand">Gasmax™</span>.
         </h2>
 
         <AnimatePresence mode="wait">
@@ -542,13 +539,13 @@ function Compare({
                   )}
                 </div>
                 <div className="text-[16px] font-semibold tracking-tight md:text-[20px]">
-                  {m.name}
+                  {m.name.replace("Gasmax", "Gasmax™")}
                 </div>
                 <div className="text-[12px] leading-[1.55] text-ink-soft md:text-[13px]">
                   {m.tagline}
                 </div>
                 <div className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink-soft">
-                  From {m.priceFrom}
+                  {"\n"}
                 </div>
                 <button
                   onClick={() => onSelect(m.id)}
