@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import {
   ArrowUpRight,
@@ -14,7 +14,11 @@ import {
   Package,
   Cog,
   X,
+  ChevronLeft,
+  ChevronRight,
+  MapPin,
 } from "lucide-react";
+import { ComposableMap, Geographies, Geography, Marker } from "react-simple-maps";
 import isoEcosystem from "@/assets/isometric-ecosystem.jpg";
 import factoryCinematic from "@/assets/factory-cinematic.jpg";
 import productVaporizer from "@/assets/product-vaporizer.jpg";
@@ -35,23 +39,27 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
-      <CatalogBar />
-      <Nav />
-      <Hero />
-      <Ecosystem />
-      <About />
-      <Carousel />
-      <Certifications />
-      <Segments />
-      <Products />
-      <Capabilities />
-      <Clients />
-      <Industries />
-      <ProjectGallery />
-      <QualityPolicy />
-      <Footer />
-    </div>
+    <LeadFormProvider>
+      <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+        <CatalogBar />
+        <Nav />
+        <Hero />
+        <Ecosystem />
+        <About />
+        <Carousel />
+        <Certifications />
+        <Segments />
+        <Products />
+        <Capabilities />
+        <Clients />
+        <Industries />
+        <InteractiveMap />
+        <ProjectGallery />
+        <QualityPolicy />
+        <Footer />
+        <LeadFormModal />
+      </div>
+    </LeadFormProvider>
   );
 }
 
@@ -59,6 +67,7 @@ function Index() {
    TOP CATALOG BAR
 ============================================================ */
 function CatalogBar() {
+  const { open } = useLeadForm();
   return (
     <div className="fixed top-0 inset-x-0 z-[60] bg-brand text-paper">
       <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-6 md:px-12 py-2 text-[12px] tracking-wide">
@@ -66,13 +75,13 @@ function CatalogBar() {
           Download the SEPL 2026 Product Catalogue — 84 pages of engineering data
         </span>
         <span className="sm:hidden font-medium">SEPL 2026 Catalogue</span>
-        <a
-          href="#"
+        <button
+          onClick={() => open({ label: "SEPL 2026 Product Catalogue", file: "sepl-catalogue-2026.pdf" })}
           className="group inline-flex items-center gap-2 rounded-full bg-paper/15 hover:bg-paper/25 px-3 py-1 font-medium backdrop-blur transition"
         >
           <Download className="h-3.5 w-3.5" />
           Download PDF
-        </a>
+        </button>
       </div>
     </div>
   );
@@ -816,7 +825,7 @@ type Product = {
   title: string;
   cat: string;
   tagline: string;
-  img: string;
+  imgs: string[];
   specs: [string, string][];
 };
 
@@ -825,7 +834,7 @@ const PRODUCTS: Product[] = [
     title: "GasMax Water-Bath Vaporizer",
     cat: "Vaporizers",
     tagline: "Continuous-duty vaporization engineered for the harshest industrial loads.",
-    img: productVaporizer,
+    imgs: [productVaporizer, capFab, capabilityMachinery, gallery2],
     specs: [
       ["Capacity", "50 – 6,000 kg/hr"],
       ["Fuel", "Steam / Electric / Direct"],
@@ -837,7 +846,7 @@ const PRODUCTS: Product[] = [
     title: "Mounded LPG Storage Bullet",
     cat: "Storage",
     tagline: "Buried, blast-safe LPG storage from 30 MT to 500 MT.",
-    img: productStorage,
+    imgs: [productStorage, gallery1, gallery3, factoryCinematic],
     specs: [
       ["Capacity", "30 – 500 MT"],
       ["Material", "SA 516 Gr. 70"],
@@ -849,7 +858,7 @@ const PRODUCTS: Product[] = [
     title: "Automatic Cylinder Manifold",
     cat: "Cylinder Manifolds",
     tagline: "Uninterrupted LPG supply with auto-changeover and leak isolation.",
-    img: productManifold,
+    imgs: [productManifold, capabilityLab, capTest, gallery2],
     specs: [
       ["Banks", "2×2 to 12×12"],
       ["Pressure", "0.5 – 16 bar"],
@@ -861,7 +870,7 @@ const PRODUCTS: Product[] = [
     title: "Precision Pressure Regulator",
     cat: "Pressure Regulators",
     tagline: "First-stage and line regulators with locked droop performance.",
-    img: productRegulator,
+    imgs: [productRegulator, capabilityMachinery, capFab, gallery1],
     specs: [
       ["Range", "0.5 – 25 bar"],
       ["Flow", "Up to 400 kg/hr"],
@@ -873,7 +882,7 @@ const PRODUCTS: Product[] = [
     title: "Electric LPG Vaporizer",
     cat: "Vaporizers",
     tagline: "Compact indirect-heat vaporizer for mid-load industrial kitchens.",
-    img: productVaporizer,
+    imgs: [productVaporizer, capTest, capabilityLab, gallery3],
     specs: [
       ["Capacity", "20 – 500 kg/hr"],
       ["Power", "3-phase, 415 V"],
@@ -885,7 +894,7 @@ const PRODUCTS: Product[] = [
     title: "Excess Flow Safety Valve",
     cat: "Safety Devices",
     tagline: "Automatic shut-off on line rupture — mandated for all bulk LPG service.",
-    img: productRegulator,
+    imgs: [productRegulator, capabilityMachinery, capFab, gallery2],
     specs: [
       ["Standard", "IS 8737"],
       ["Sizes", "1/2\" – 4\""],
@@ -942,14 +951,7 @@ function Products() {
                 transition={{ duration: 0.5, ease: [0.19, 1, 0.22, 1] }}
                 className="group relative grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-6 rounded-[24px] border hairline bg-white p-5 transition-all hover:-translate-y-1 hover:shadow-[0_20px_60px_-20px_rgba(0,0,0,0.18)]"
               >
-                <div className="overflow-hidden rounded-[16px] bg-paper-soft aspect-[4/5]">
-                  <img
-                    src={p.img}
-                    alt={p.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-105"
-                  />
-                </div>
+                <ProductImageCarousel imgs={p.imgs} title={p.title} />
                 <div className="flex flex-col">
                   <div className="text-eyebrow text-brand mb-2">{p.cat}</div>
                   <div className="text-display text-[24px] leading-tight mb-2">
@@ -977,13 +979,7 @@ function Products() {
                     >
                       Product page <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
-                    <a
-                      href="#"
-                      className="inline-flex items-center gap-1.5 text-[12px] font-medium text-ink-soft hover:text-brand"
-                    >
-                      <Download className="h-3.5 w-3.5" />
-                      Datasheet
-                    </a>
+                    <DatasheetButton title={p.title} />
                   </div>
                 </div>
               </motion.article>
@@ -1584,6 +1580,425 @@ function QualityPolicy() {
 /* ============================================================
    FOOTER
 ============================================================ */
+/* ============================================================
+   LEAD FORM (name / company / phone gate for downloads)
+============================================================ */
+type LeadRequest = { label: string; file: string };
+type LeadCtx = { open: (req: LeadRequest) => void };
+const LeadFormContext = createContext<LeadCtx | null>(null);
+export function useLeadForm() {
+  const ctx = useContext(LeadFormContext);
+  if (!ctx) throw new Error("useLeadForm must be used inside LeadFormProvider");
+  return ctx;
+}
+
+type LeadState = { request: LeadRequest | null };
+const LeadStateContext = createContext<{
+  state: LeadState;
+  close: () => void;
+  submit: (data: { name: string; company: string; phone: string }) => void;
+} | null>(null);
+
+function LeadFormProvider({ children }: { children: React.ReactNode }) {
+  const [request, setRequest] = useState<LeadRequest | null>(null);
+  const open = (req: LeadRequest) => setRequest(req);
+  const close = () => setRequest(null);
+  const submit = () => {
+    // In a real backend this would POST to CRM; here we simulate download
+    if (request) {
+      // eslint-disable-next-line no-console
+      console.log("Lead captured for:", request.file);
+    }
+    setRequest(null);
+  };
+  return (
+    <LeadFormContext.Provider value={{ open }}>
+      <LeadStateContext.Provider value={{ state: { request }, close, submit }}>
+        {children}
+      </LeadStateContext.Provider>
+    </LeadFormContext.Provider>
+  );
+}
+
+function LeadFormModal() {
+  const ctx = useContext(LeadStateContext);
+  if (!ctx) return null;
+  const { state, close, submit } = ctx;
+  const [name, setName] = useState("");
+  const [company, setCompany] = useState("");
+  const [phone, setPhone] = useState("");
+  const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    if (!state.request) {
+      setName("");
+      setCompany("");
+      setPhone("");
+      setDone(false);
+    }
+  }, [state.request]);
+
+  const canSubmit = name.trim() && company.trim() && phone.trim().length >= 7;
+
+  return (
+    <AnimatePresence>
+      {state.request && (
+        <motion.div
+          className="fixed inset-0 z-[100] grid place-items-center bg-ink/70 backdrop-blur-md p-4"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={close}
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 24, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 24, scale: 0.98 }}
+            transition={{ duration: 0.35, ease: [0.19, 1, 0.22, 1] }}
+            className="relative w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={close}
+              className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border hairline hover:bg-paper-soft"
+              aria-label="Close"
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            {!done ? (
+              <>
+                <div className="text-eyebrow text-brand mb-2">Almost there</div>
+                <div className="text-display text-[26px] leading-tight mb-2">
+                  {state.request.label}
+                </div>
+                <p className="text-[13px] leading-[1.6] text-ink-soft mb-6">
+                  Share a few details and we'll email you the file plus supporting drawings.
+                </p>
+
+                <form
+                  className="space-y-4"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (!canSubmit) return;
+                    submit({ name, company, phone });
+                    setDone(true);
+                  }}
+                >
+                  <LeadField label="Full name" value={name} onChange={setName} placeholder="e.g. Priya Sharma" />
+                  <LeadField label="Company" value={company} onChange={setCompany} placeholder="e.g. Reliance Industries" />
+                  <LeadField label="Phone" value={phone} onChange={setPhone} placeholder="+91 00000 00000" type="tel" />
+
+                  <button
+                    type="submit"
+                    disabled={!canSubmit}
+                    className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-5 py-3.5 text-[13px] font-medium text-paper transition disabled:opacity-40 hover:scale-[1.01]"
+                  >
+                    <Download className="h-4 w-4" />
+                    Download now
+                  </button>
+                  <p className="text-[10.5px] text-ink-soft leading-[1.5]">
+                    We use your details only to send this file and follow up on your enquiry.
+                  </p>
+                </form>
+              </>
+            ) : (
+              <div className="text-center py-4">
+                <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-full bg-brand/10 text-brand">
+                  <BadgeCheck className="h-7 w-7" />
+                </div>
+                <div className="text-display text-[22px] mb-2">Download started</div>
+                <p className="text-[13px] text-ink-soft mb-6">
+                  Your copy of {state.request.label} is on its way. Our engineering team
+                  will reach out within one working day.
+                </p>
+                <button
+                  onClick={close}
+                  className="rounded-full border hairline px-5 py-2.5 text-[12.5px] hover:bg-paper-soft"
+                >
+                  Close
+                </button>
+              </div>
+            )}
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+function LeadField({
+  label,
+  value,
+  onChange,
+  placeholder,
+  type = "text",
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  placeholder?: string;
+  type?: string;
+}) {
+  return (
+    <label className="block">
+      <span className="text-[10.5px] font-mono uppercase tracking-[0.15em] text-ink-soft">
+        {label}
+      </span>
+      <input
+        type={type}
+        required
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        className="mt-1.5 w-full rounded-xl border hairline bg-paper-soft/60 px-4 py-3 text-[14px] text-ink placeholder:text-ink-soft/60 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 transition"
+      />
+    </label>
+  );
+}
+
+function DatasheetButton({ title }: { title: string }) {
+  const { open } = useLeadForm();
+  return (
+    <button
+      onClick={() =>
+        open({ label: `${title} — Datasheet`, file: `${title.replace(/\s+/g, "-").toLowerCase()}.pdf` })
+      }
+      className="inline-flex items-center gap-1.5 text-[12px] font-medium text-ink-soft hover:text-brand"
+    >
+      <Download className="h-3.5 w-3.5" />
+      Datasheet
+    </button>
+  );
+}
+
+/* ============================================================
+   PRODUCT IMAGE CAROUSEL — multi-image slider per product card
+============================================================ */
+function ProductImageCarousel({ imgs, title }: { imgs: string[]; title: string }) {
+  const [i, setI] = useState(0);
+  const [hover, setHover] = useState(false);
+
+  useEffect(() => {
+    if (hover || imgs.length <= 1) return;
+    const t = setInterval(() => setI((n) => (n + 1) % imgs.length), 3200);
+    return () => clearInterval(t);
+  }, [hover, imgs.length]);
+
+  const go = (dir: 1 | -1) =>
+    setI((n) => (n + dir + imgs.length) % imgs.length);
+
+  return (
+    <div
+      className="relative overflow-hidden rounded-[16px] bg-paper-soft aspect-[4/5] group/carousel"
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+    >
+      <AnimatePresence>
+        <motion.img
+          key={imgs[i]}
+          src={imgs[i]}
+          alt={`${title} — view ${i + 1}`}
+          loading="lazy"
+          initial={{ opacity: 0, scale: 1.04 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.7, ease: [0.19, 1, 0.22, 1] }}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      </AnimatePresence>
+
+      <button
+        onClick={(e) => {
+          e.preventDefault();
+          go(-1);
+        }}
+        aria-label="Previous image"
+        className="absolute left-2 top-1/2 -translate-y-1/2 grid h-8 w-8 place-items-center rounded-full bg-white/85 text-ink opacity-0 backdrop-blur transition group-hover/carousel:opacity-100 hover:bg-white"
+      >
+        <ChevronLeft className="h-4 w-4" />
+      </button>
+      <button
+        onClick={(e) => {
+          e.preventDefault();
+          go(1);
+        }}
+        aria-label="Next image"
+        className="absolute right-2 top-1/2 -translate-y-1/2 grid h-8 w-8 place-items-center rounded-full bg-white/85 text-ink opacity-0 backdrop-blur transition group-hover/carousel:opacity-100 hover:bg-white"
+      >
+        <ChevronRight className="h-4 w-4" />
+      </button>
+
+      <div className="absolute bottom-2 left-0 right-0 flex items-center justify-center gap-1.5">
+        {imgs.map((_, idx) => (
+          <button
+            key={idx}
+            onClick={(e) => {
+              e.preventDefault();
+              setI(idx);
+            }}
+            aria-label={`Go to image ${idx + 1}`}
+            className={`h-1 rounded-full transition-all ${
+              idx === i ? "w-6 bg-brand" : "w-1.5 bg-white/80"
+            }`}
+          />
+        ))}
+      </div>
+
+      <div className="absolute top-2 right-2 rounded-full bg-ink/70 px-2 py-0.5 font-mono text-[10px] text-paper backdrop-blur">
+        {i + 1}/{imgs.length}
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================
+   INTERACTIVE GLOBAL PRESENCE MAP
+============================================================ */
+const MAP_TOPO = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
+
+type MapPin = { name: string; coords: [number, number]; scale: "hq" | "site" };
+const MAP_PINS: MapPin[] = [
+  { name: "India (HQ)", coords: [78.9629, 22.5937], scale: "hq" },
+  { name: "United Arab Emirates", coords: [54.3773, 24.4539], scale: "site" },
+  { name: "Saudi Arabia", coords: [45.0792, 23.8859], scale: "site" },
+  { name: "Bangladesh", coords: [90.3563, 23.685], scale: "site" },
+  { name: "Sri Lanka", coords: [80.7718, 7.8731], scale: "site" },
+  { name: "Nepal", coords: [84.124, 28.3949], scale: "site" },
+  { name: "Kenya", coords: [37.9062, -0.0236], scale: "site" },
+  { name: "Nigeria", coords: [8.6753, 9.082], scale: "site" },
+  { name: "United Kingdom", coords: [-3.4359, 55.3781], scale: "site" },
+  { name: "Germany", coords: [10.4515, 51.1657], scale: "site" },
+  { name: "Australia", coords: [133.7751, -25.2744], scale: "site" },
+  { name: "United States", coords: [-95.7129, 37.0902], scale: "site" },
+];
+
+const MAP_STATS: [string, string, string][] = [
+  ["28", "States Served", "Every Indian state with active SEPL installations"],
+  ["12", "Export Countries", "PESO + CE certified equipment shipped worldwide"],
+  ["5,000+", "Installations", "Vaporizers, storage & manifolds commissioned"],
+  ["500+", "Turnkey Projects", "End-to-end LPG plants delivered since 2011"],
+];
+
+function InteractiveMap() {
+  const [hover, setHover] = useState<MapPin | null>(null);
+  const [tip, setTip] = useState({ x: 0, y: 0 });
+  const wrapRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <section id="presence" className="bg-brand text-paper py-32 md:py-40">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-12">
+        <div className="grid grid-cols-12 gap-8 mb-12 items-end">
+          <div className="col-span-12 md:col-span-8">
+            <div className="text-eyebrow text-paper/70 mb-6">009 — Global Presence</div>
+            <h2 className="text-display text-[8vw] md:text-[4.4vw] leading-[0.98]">
+              Engineered in India. <br />
+              <span className="text-ink">Trusted worldwide.</span>
+            </h2>
+          </div>
+          <p className="col-span-12 md:col-span-4 text-[14px] leading-[1.7] text-paper/85">
+            From bulk terminals in Gujarat to hotel kitchens in Nairobi — hover any
+            pin to see the country. Our equipment operates across 12 international
+            markets and every Indian state.
+          </p>
+        </div>
+
+        <div
+          ref={wrapRef}
+          className="relative overflow-hidden rounded-[28px] border border-ink/20 bg-brand"
+          onMouseMove={(e) => {
+            const r = wrapRef.current?.getBoundingClientRect();
+            if (!r) return;
+            setTip({ x: e.clientX - r.left, y: e.clientY - r.top });
+          }}
+        >
+          <ComposableMap
+            projectionConfig={{ scale: 155 }}
+            width={980}
+            height={480}
+            style={{ width: "100%", height: "auto", background: "transparent" }}
+          >
+            <Geographies geography={MAP_TOPO}>
+              {({ geographies }) =>
+                geographies.map((geo) => (
+                  <Geography
+                    key={geo.rsmKey}
+                    geography={geo}
+                    fill="oklch(0.18 0.008 60)"
+                    stroke="oklch(0.66 0.19 42)"
+                    strokeWidth={0.4}
+                    style={{
+                      default: { outline: "none" },
+                      hover: { outline: "none", fill: "oklch(0.24 0.01 60)" },
+                      pressed: { outline: "none" },
+                    }}
+                  />
+                ))
+              }
+            </Geographies>
+            {MAP_PINS.map((p) => (
+              <Marker
+                key={p.name}
+                coordinates={p.coords}
+                onMouseEnter={() => setHover(p)}
+                onMouseLeave={() => setHover(null)}
+              >
+                <g style={{ cursor: "pointer" }}>
+                  <circle
+                    r={p.scale === "hq" ? 12 : 8}
+                    fill="oklch(0.66 0.19 42 / 0.35)"
+                    className="hotspot-ring"
+                  />
+                  <circle
+                    r={p.scale === "hq" ? 6 : 4}
+                    fill="oklch(0.985 0.002 90)"
+                    stroke="oklch(0.14 0.005 60)"
+                    strokeWidth={1.5}
+                  />
+                </g>
+              </Marker>
+            ))}
+          </ComposableMap>
+
+          {hover && (
+            <div
+              className="pointer-events-none absolute z-10 rounded-full bg-ink text-paper px-3 py-1.5 text-[12px] font-medium shadow-lg"
+              style={{
+                left: tip.x + 14,
+                top: tip.y + 14,
+                transform: "translateZ(0)",
+              }}
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="h-3 w-3 text-brand" />
+                {hover.name}
+              </span>
+            </div>
+          )}
+
+          <div className="absolute bottom-4 left-4 rounded-full bg-ink/80 px-3 py-1 text-[10.5px] font-mono uppercase tracking-[0.15em] text-paper backdrop-blur">
+            Interactive Map · Hover the pins
+          </div>
+        </div>
+
+        {/* stats */}
+        <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4">
+          {MAP_STATS.map(([n, l, d]) => (
+            <div
+              key={l}
+              className="rounded-2xl border border-ink/20 bg-ink/10 p-6 backdrop-blur transition hover:bg-ink/20"
+            >
+              <div className="text-display text-[42px] leading-none text-paper">{n}</div>
+              <div className="mt-3 text-[13px] font-medium text-paper">{l}</div>
+              <div className="mt-1 text-[11.5px] leading-[1.5] text-paper/75">{d}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer id="contact" className="bg-ink text-paper py-20 md:py-28">
