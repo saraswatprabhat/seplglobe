@@ -81,9 +81,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Saraswat Engineers Pvt. Ltd. — PESO-approved manufacturer of industrial LPG vaporizers, storage, manifolds and gas handling equipment. Engineered for safety, compliance and reliability." },
       { name: "author", content: "SEPL" },
       { property: "og:title", content: "SEPL — Engineering Industrial Energy Infrastructure" },
-      { property: "og:description", content: "India's leading PESO-approved manufacturer of industrial LPG vaporizers and gas handling equipment. 15+ years, 5000+ installations." },
+      { property: "og:description", content: "Saraswat Engineers Pvt. Ltd. — PESO-approved manufacturer of industrial LPG vaporizers, storage, manifolds and gas handling equipment. Engineered for safety, compliance and reliability." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "SEPL — Engineering Industrial Energy Infrastructure" },
+      { name: "twitter:description", content: "Saraswat Engineers Pvt. Ltd. — PESO-approved manufacturer of industrial LPG vaporizers, storage, manifolds and gas handling equipment. Engineered for safety, compliance and reliability." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/316f5e00-64f3-486e-bcea-3670d8d906df/id-preview-a0b61847--73da284e-1a15-4c45-90bc-a12795810877.lovable.app-1784261944167.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/316f5e00-64f3-486e-bcea-3670d8d906df/id-preview-a0b61847--73da284e-1a15-4c45-90bc-a12795810877.lovable.app-1784261944167.png" },
     ],
     links: [
       {
