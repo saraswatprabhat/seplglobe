@@ -539,13 +539,13 @@ function Compare({
                   )}
                 </div>
                 <div className="text-[16px] font-semibold tracking-tight md:text-[20px]">
-                  {m.name}
+                  {m.name.replace("Gasmax", "Gasmax™")}
                 </div>
                 <div className="text-[12px] leading-[1.55] text-ink-soft md:text-[13px]">
                   {m.tagline}
                 </div>
                 <div className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink-soft">
-                  From {m.priceFrom}
+                  {"\n"}
                 </div>
                 <button
                   onClick={() => onSelect(m.id)}
