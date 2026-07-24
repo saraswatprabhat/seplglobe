@@ -834,6 +834,7 @@ const PRODUCT_CATS = [
   "Cylinder Manifolds",
   "Pressure Regulators",
   "Safety Devices",
+  "Environment Monitoring",
 ];
 
 type Product = {
