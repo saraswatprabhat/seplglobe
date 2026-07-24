@@ -17,6 +17,9 @@ import {
   ChevronLeft,
   ChevronRight,
   MapPin,
+  Phone,
+  Mail,
+  User,
 } from "lucide-react";
 import { ComposableMap, Geographies, Geography, Marker } from "react-simple-maps";
 import isoEcosystem from "@/assets/isometric-ecosystem.jpg";
@@ -53,6 +56,7 @@ function Index() {
         <Capabilities />
         <Clients />
         <Industries />
+        <Dealers />
         <InteractiveMap />
         <ProjectGallery />
         <QualityPolicy />
