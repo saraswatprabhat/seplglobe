@@ -234,12 +234,15 @@ type Hotspot = {
   desc: string;
 };
 const HOTSPOTS: Hotspot[] = [
-  { id: "bullets", x: 17, y: 47, title: "LPG Bullets", desc: "Horizontal above-ground bullets from 1–500 MT capacity, PESO-approved." },
-  { id: "storage", x: 40, y: 32, title: "Storage Tanks", desc: "Large vertical LPG storage with integrated safety and monitoring." },
-  { id: "transport", x: 74, y: 32, title: "LPG Transportation", desc: "PESO-approved bobtails and tankers under the loading canopy." },
-  { id: "vaporizer", x: 45, y: 72, title: "Vaporizers", desc: "GasMax water-bath and electric vaporizers for continuous industrial duty." },
-  { id: "manifold", x: 70, y: 52, title: "Cylinder Manifolds", desc: "Automatic manifold banks with integrated regulation and safety." },
-  { id: "control", x: 89, y: 48, title: "Control Room", desc: "SCADA-ready control, gas detection and remote monitoring." },
+  { id: "bullets", x: 14, y: 58, title: "LPG Bullets", desc: "Horizontal above-ground bullets from 1–500 MT capacity, PESO-approved." },
+  { id: "storage", x: 40, y: 40, title: "Storage Tanks", desc: "Large vertical LPG storage with integrated safety and monitoring." },
+  { id: "chimney", x: 17, y: 18, title: "Chimney · CEMS", desc: "Industrial stack fitted with a Continuous Emission Monitoring System (CEMS) — real-time SOx, NOx, CO, PM and opacity reporting to CPCB / SPCB." },
+  { id: "bagfilter", x: 25, y: 30, title: "Bag Filter", desc: "Pulse-jet bag house for particulate abatement upstream of the stack — >99% collection efficiency, PLC-controlled." },
+  { id: "transport", x: 70, y: 35, title: "LPG Transportation", desc: "PESO-approved bobtails and tankers under the loading canopy." },
+  { id: "vaporizer", x: 50, y: 72, title: "Vaporizers", desc: "GasMax water-bath and electric vaporizers for continuous industrial duty." },
+  { id: "manifold", x: 74, y: 70, title: "Cylinder Manifolds", desc: "Automatic manifold banks with integrated regulation and safety." },
+  { id: "control", x: 92, y: 55, title: "Control Room", desc: "SCADA-ready control, gas detection and remote monitoring." },
+  { id: "stp", x: 25, y: 82, title: "STP · Water Analyser", desc: "Sewage treatment plant paired with an online Water Analyser — live pH, TDS, BOD/COD, turbidity and flow reported to the SCADA." },
 ];
 
 function Ecosystem() {
@@ -753,6 +756,14 @@ const SEGMENTS = [
     img: gallery2,
     icon: Cpu,
   },
+  {
+    n: "07",
+    t: "Environment Monitoring Systems",
+    s: "CEMS · CEQMS · Water Analysers",
+    d: "Continuous Emission Monitoring Systems, bag-filter houses and online effluent / water quality analysers — CPCB & SPCB compliant, real-time reporting.",
+    img: capabilityLab,
+    icon: FlaskConical,
+  },
 ];
 
 function Segments() {
@@ -761,7 +772,7 @@ function Segments() {
       <div className="mx-auto max-w-[1400px] px-6 md:px-12">
         <div className="text-eyebrow mb-8">005 — Business Segments</div>
         <h2 className="text-display text-[8vw] md:text-[4.4vw] max-w-5xl mb-20">
-          Six disciplines. One standard of engineering.
+          Seven disciplines. One standard of engineering.
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -823,6 +834,7 @@ const PRODUCT_CATS = [
   "Cylinder Manifolds",
   "Pressure Regulators",
   "Safety Devices",
+  "Environment Monitoring",
 ];
 
 type Product = {
@@ -904,6 +916,42 @@ const PRODUCTS: Product[] = [
       ["Sizes", "1/2\" – 4\""],
       ["Material", "SS 316"],
       ["Approval", "PESO"],
+    ],
+  },
+  {
+    title: "Continuous Emission Monitoring System (CEMS)",
+    cat: "Environment Monitoring",
+    tagline: "Stack-mounted CEMS for real-time SOx, NOx, CO, CO₂, PM and opacity — CPCB & SPCB compliant.",
+    imgs: [capabilityLab, capTest, gallery2, factoryCinematic],
+    specs: [
+      ["Parameters", "SO₂ · NOx · CO · PM · O₂"],
+      ["Communication", "MODBUS · 4-20 mA · OPC"],
+      ["Certification", "CPCB · US-EPA methods"],
+      ["Data", "Live upload to SPCB server"],
+    ],
+  },
+  {
+    title: "Online Water / Effluent Analyser",
+    cat: "Environment Monitoring",
+    tagline: "Continuous water quality analyser for STPs and ETPs — pH, TDS, BOD, COD, turbidity, flow.",
+    imgs: [capabilityLab, gallery2, capTest, gallery3],
+    specs: [
+      ["Parameters", "pH · TDS · BOD · COD · TSS"],
+      ["Accuracy", "±1% FS"],
+      ["Output", "4-20 mA · RS-485"],
+      ["Certification", "CPCB approved"],
+    ],
+  },
+  {
+    title: "Pulse-Jet Bag Filter House",
+    cat: "Environment Monitoring",
+    tagline: "High-efficiency particulate abatement upstream of the stack — >99% collection.",
+    imgs: [capFab, capabilityMachinery, factoryCinematic, gallery3],
+    specs: [
+      ["Efficiency", ">99% @ 5 µm"],
+      ["Flow", "5,000 – 200,000 m³/hr"],
+      ["Media", "PTFE · Aramid · Polyester"],
+      ["Cleaning", "Pulse-jet, PLC-timed"],
     ],
   },
 ];
