@@ -772,7 +772,7 @@ function Segments() {
       <div className="mx-auto max-w-[1400px] px-6 md:px-12">
         <div className="text-eyebrow mb-8">005 — Business Segments</div>
         <h2 className="text-display text-[8vw] md:text-[4.4vw] max-w-5xl mb-20">
-          Six disciplines. One standard of engineering.
+          Seven disciplines. One standard of engineering.
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
