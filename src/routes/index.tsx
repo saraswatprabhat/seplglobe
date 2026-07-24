@@ -17,6 +17,9 @@ import {
   ChevronLeft,
   ChevronRight,
   MapPin,
+  Phone,
+  Mail,
+  User,
 } from "lucide-react";
 import { ComposableMap, Geographies, Geography, Marker } from "react-simple-maps";
 import isoEcosystem from "@/assets/isometric-ecosystem.jpg";
@@ -53,6 +56,7 @@ function Index() {
         <Capabilities />
         <Clients />
         <Industries />
+        <Dealers />
         <InteractiveMap />
         <ProjectGallery />
         <QualityPolicy />
@@ -1879,6 +1883,143 @@ const MAP_STATS: [string, string, string][] = [
   ["5,000+", "Installations", "Vaporizers, storage & manifolds commissioned"],
   ["500+", "Turnkey Projects", "End-to-end LPG plants delivered since 2011"],
 ];
+
+/* ============================================================
+   DEALERS — state-wise dealer/experience-centers
+============================================================ */
+type Dealer = {
+  state: string;
+  city: string;
+  name: string;
+  role: string;
+  phone: string;
+  email: string;
+  photo: string;
+  cover: string;
+  address: string;
+  since: string;
+};
+
+const DEALERS: Dealer[] = [
+  { state: "Maharashtra", city: "Pune", name: "Pritesh Divekar", role: "Regional Partner — West", phone: "+91 98220 41221", email: "pune@seplindia.com", photo: "https://images.unsplash.com/photo-1615109398623-88346a601842?w=600&q=80", cover: "https://images.unsplash.com/photo-1580983230712-42b5f9d6a3d0?w=1200&q=80", address: "SEPL Pune Gas Experience Center, Shivaji Nagar, Pune 411005", since: "2014" },
+  { state: "Gujarat", city: "Ahmedabad", name: "Rakesh Patel", role: "Authorized Dealer — Gujarat", phone: "+91 98240 55123", email: "ahmedabad@seplindia.com", photo: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80", cover: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80", address: "SEPL Gujarat Depot, SG Highway, Ahmedabad 380015", since: "2016" },
+  { state: "Tamil Nadu", city: "Chennai", name: "Karthik Subramanian", role: "Sales Executive — South", phone: "+91 90030 77812", email: "chennai@seplindia.com", photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80", cover: "https://images.unsplash.com/photo-1526481280693-3bfa7568e0f3?w=1200&q=80", address: "SEPL South India Office, Guindy Industrial Estate, Chennai 600032", since: "2015" },
+  { state: "Karnataka", city: "Bengaluru", name: "Anand Rao", role: "Regional Partner — South", phone: "+91 98450 21134", email: "bengaluru@seplindia.com", photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=600&q=80", cover: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1200&q=80", address: "SEPL Bengaluru Hub, Peenya Industrial Area, Bengaluru 560058", since: "2017" },
+  { state: "Telangana", city: "Hyderabad", name: "Ramesh Reddy", role: "Authorized Dealer — Telangana", phone: "+91 90000 33412", email: "hyderabad@seplindia.com", photo: "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=600&q=80", cover: "https://images.unsplash.com/photo-1581093588401-fbb62a02f120?w=1200&q=80", address: "SEPL Telangana Office, Jubilee Hills, Hyderabad 500033", since: "2018" },
+  { state: "Delhi", city: "New Delhi", name: "Vikram Chauhan", role: "Regional Partner — North", phone: "+91 98110 22398", email: "delhi@seplindia.com", photo: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600&q=80", cover: "https://images.unsplash.com/photo-1573164574572-cb89e39749b4?w=1200&q=80", address: "SEPL North India Depot, Okhla Phase III, New Delhi 110020", since: "2013" },
+  { state: "West Bengal", city: "Kolkata", name: "Sourav Banerjee", role: "Authorized Dealer — East", phone: "+91 98300 44112", email: "kolkata@seplindia.com", photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80", cover: "https://images.unsplash.com/photo-1590069261209-f8e9b8642343?w=1200&q=80", address: "SEPL East India Office, Salt Lake Sector V, Kolkata 700091", since: "2016" },
+  { state: "Kerala", city: "Kochi", name: "Joseph Mathew", role: "Sales Executive — Kerala", phone: "+91 94470 66123", email: "kochi@seplindia.com", photo: "https://images.unsplash.com/photo-1552058544-f2b08422138a?w=600&q=80", cover: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200&q=80", address: "SEPL Kerala Office, Kakkanad, Kochi 682030", since: "2019" },
+];
+
+function Dealers() {
+  const [active, setActive] = useState(0);
+  const d = DEALERS[active];
+  return (
+    <section id="dealers" className="bg-paper text-ink py-32 md:py-40">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-12">
+        <div className="grid grid-cols-12 gap-8 mb-12 items-end">
+          <div className="col-span-12 md:col-span-8">
+            <div className="text-eyebrow text-ink/60 mb-6">008½ — Dealer Network</div>
+            <h2 className="text-display text-[8vw] md:text-[4.4vw] leading-[0.98]">
+              Meet your local <br />
+              <span className="text-brand">SEPL partner.</span>
+            </h2>
+          </div>
+          <p className="col-span-12 md:col-span-4 text-[14px] leading-[1.7] text-ink/70">
+            Select a state to open the dealer profile — every partner is factory-trained
+            and stocks OEM spares for same-week delivery.
+          </p>
+        </div>
+
+        <div className="mb-10 flex gap-3 overflow-x-auto pb-3 -mx-6 px-6 md:mx-0 md:px-0 md:flex-wrap">
+          {DEALERS.map((x, i) => (
+            <button
+              key={x.state}
+              onClick={() => setActive(i)}
+              className={`shrink-0 rounded-full border px-5 py-2.5 text-[12px] font-mono uppercase tracking-[0.15em] transition ${
+                i === active
+                  ? "border-brand bg-brand text-paper"
+                  : "border-ink/20 text-ink hover:border-brand hover:text-brand"
+              }`}
+            >
+              {x.state}
+            </button>
+          ))}
+        </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={d.state}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="grid grid-cols-12 gap-0 overflow-hidden rounded-[28px] border border-ink/10 bg-paper shadow-[0_30px_80px_-40px_rgba(0,0,0,0.25)]"
+          >
+            <div className="relative col-span-12 md:col-span-7 min-h-[320px] md:min-h-[460px]">
+              <img
+                src={d.cover}
+                alt={`${d.city} SEPL center`}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-tr from-ink/60 via-ink/10 to-transparent" />
+              <div className="absolute top-6 left-6 rounded-full bg-brand px-3 py-1 text-[10.5px] font-mono uppercase tracking-[0.18em] text-paper">
+                {d.city} · Est. {d.since}
+              </div>
+              <div className="absolute bottom-6 left-6 right-6">
+                <div className="text-eyebrow text-paper/80 mb-2">Experience Center</div>
+                <div className="text-display text-paper text-[36px] md:text-[52px] leading-[0.95]">
+                  {d.state}
+                </div>
+              </div>
+            </div>
+
+            <div className="col-span-12 md:col-span-5 relative bg-brand text-paper p-8 md:p-12 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center gap-5">
+                  <div className="h-20 w-20 md:h-24 md:w-24 overflow-hidden rounded-2xl border-2 border-paper/30 shadow-lg">
+                    <img src={d.photo} alt={d.name} className="h-full w-full object-cover" />
+                  </div>
+                  <div>
+                    <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-paper/70">Point of Contact</div>
+                    <div className="text-[26px] md:text-[30px] font-medium leading-tight">{d.name}</div>
+                    <div className="text-[13px] text-paper/85 mt-1">{d.role}</div>
+                  </div>
+                </div>
+
+                <div className="mt-8 h-px bg-paper/20" />
+
+                <ul className="mt-6 space-y-4 text-[13.5px]">
+                  <li className="flex items-start gap-3">
+                    <Phone className="h-4 w-4 mt-0.5 text-paper/80 shrink-0" />
+                    <a href={`tel:${d.phone.replace(/\s+/g, "")}`} className="hover:underline">{d.phone}</a>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <Mail className="h-4 w-4 mt-0.5 text-paper/80 shrink-0" />
+                    <a href={`mailto:${d.email}`} className="hover:underline break-all">{d.email}</a>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <MapPin className="h-4 w-4 mt-0.5 text-paper/80 shrink-0" />
+                    <span className="text-paper/90 leading-[1.55]">{d.address}</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <User className="h-4 w-4 mt-0.5 text-paper/80 shrink-0" />
+                    <span className="text-paper/90">Factory-trained · OEM spares stocked</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="mt-10 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.18em] text-paper/70">
+                <span>Dealer {String(active + 1).padStart(2, "0")} / {String(DEALERS.length).padStart(2, "0")}</span>
+                <span>{d.state}</span>
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+}
 
 function InteractiveMap() {
   const [hover, setHover] = useState<MapPin | null>(null);
