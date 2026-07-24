@@ -234,12 +234,15 @@ type Hotspot = {
   desc: string;
 };
 const HOTSPOTS: Hotspot[] = [
-  { id: "bullets", x: 17, y: 47, title: "LPG Bullets", desc: "Horizontal above-ground bullets from 1–500 MT capacity, PESO-approved." },
-  { id: "storage", x: 40, y: 32, title: "Storage Tanks", desc: "Large vertical LPG storage with integrated safety and monitoring." },
-  { id: "transport", x: 74, y: 32, title: "LPG Transportation", desc: "PESO-approved bobtails and tankers under the loading canopy." },
-  { id: "vaporizer", x: 45, y: 72, title: "Vaporizers", desc: "GasMax water-bath and electric vaporizers for continuous industrial duty." },
-  { id: "manifold", x: 70, y: 52, title: "Cylinder Manifolds", desc: "Automatic manifold banks with integrated regulation and safety." },
-  { id: "control", x: 89, y: 48, title: "Control Room", desc: "SCADA-ready control, gas detection and remote monitoring." },
+  { id: "bullets", x: 14, y: 58, title: "LPG Bullets", desc: "Horizontal above-ground bullets from 1–500 MT capacity, PESO-approved." },
+  { id: "storage", x: 40, y: 40, title: "Storage Tanks", desc: "Large vertical LPG storage with integrated safety and monitoring." },
+  { id: "chimney", x: 17, y: 18, title: "Chimney · CEMS", desc: "Industrial stack fitted with a Continuous Emission Monitoring System (CEMS) — real-time SOx, NOx, CO, PM and opacity reporting to CPCB / SPCB." },
+  { id: "bagfilter", x: 25, y: 30, title: "Bag Filter", desc: "Pulse-jet bag house for particulate abatement upstream of the stack — >99% collection efficiency, PLC-controlled." },
+  { id: "transport", x: 70, y: 35, title: "LPG Transportation", desc: "PESO-approved bobtails and tankers under the loading canopy." },
+  { id: "vaporizer", x: 50, y: 72, title: "Vaporizers", desc: "GasMax water-bath and electric vaporizers for continuous industrial duty." },
+  { id: "manifold", x: 74, y: 70, title: "Cylinder Manifolds", desc: "Automatic manifold banks with integrated regulation and safety." },
+  { id: "control", x: 92, y: 55, title: "Control Room", desc: "SCADA-ready control, gas detection and remote monitoring." },
+  { id: "stp", x: 25, y: 82, title: "STP · Water Analyser", desc: "Sewage treatment plant paired with an online Water Analyser — live pH, TDS, BOD/COD, turbidity and flow reported to the SCADA." },
 ];
 
 function Ecosystem() {
