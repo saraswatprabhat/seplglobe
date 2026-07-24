@@ -756,6 +756,14 @@ const SEGMENTS = [
     img: gallery2,
     icon: Cpu,
   },
+  {
+    n: "07",
+    t: "Environment Monitoring Systems",
+    s: "CEMS · CEQMS · Water Analysers",
+    d: "Continuous Emission Monitoring Systems, bag-filter houses and online effluent / water quality analysers — CPCB & SPCB compliant, real-time reporting.",
+    img: capabilityLab,
+    icon: FlaskConical,
+  },
 ];
 
 function Segments() {
