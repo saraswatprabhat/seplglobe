@@ -918,6 +918,42 @@ const PRODUCTS: Product[] = [
       ["Approval", "PESO"],
     ],
   },
+  {
+    title: "Continuous Emission Monitoring System (CEMS)",
+    cat: "Environment Monitoring",
+    tagline: "Stack-mounted CEMS for real-time SOx, NOx, CO, CO₂, PM and opacity — CPCB & SPCB compliant.",
+    imgs: [capabilityLab, capTest, gallery2, factoryCinematic],
+    specs: [
+      ["Parameters", "SO₂ · NOx · CO · PM · O₂"],
+      ["Communication", "MODBUS · 4-20 mA · OPC"],
+      ["Certification", "CPCB · US-EPA methods"],
+      ["Data", "Live upload to SPCB server"],
+    ],
+  },
+  {
+    title: "Online Water / Effluent Analyser",
+    cat: "Environment Monitoring",
+    tagline: "Continuous water quality analyser for STPs and ETPs — pH, TDS, BOD, COD, turbidity, flow.",
+    imgs: [capabilityLab, gallery2, capTest, gallery3],
+    specs: [
+      ["Parameters", "pH · TDS · BOD · COD · TSS"],
+      ["Accuracy", "±1% FS"],
+      ["Output", "4-20 mA · RS-485"],
+      ["Certification", "CPCB approved"],
+    ],
+  },
+  {
+    title: "Pulse-Jet Bag Filter House",
+    cat: "Environment Monitoring",
+    tagline: "High-efficiency particulate abatement upstream of the stack — >99% collection.",
+    imgs: [capFab, capabilityMachinery, factoryCinematic, gallery3],
+    specs: [
+      ["Efficiency", ">99% @ 5 µm"],
+      ["Flow", "5,000 – 200,000 m³/hr"],
+      ["Media", "PTFE · Aramid · Polyester"],
+      ["Cleaning", "Pulse-jet, PLC-timed"],
+    ],
+  },
 ];
 
 function Products() {
